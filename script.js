@@ -1,9 +1,36 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.documentElement;
 
 // Year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Nav: background on scroll + active section link
+// Theme toggle (initial theme is set by the inline script in <head>)
+const themeBtn = document.querySelector(".theme-btn");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const applyTheme = (t) => {
+  root.setAttribute("data-theme", t);
+  if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#11100e" : "#f3f0e8");
+  if (themeBtn) themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+};
+applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch { /* storage unavailable */ }
+  });
+}
+
+// Local time in New Delhi
+const clock = document.getElementById("clock");
+if (clock) {
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false });
+  const tick = () => { clock.textContent = `${fmt.format(new Date())} IST`; };
+  tick();
+  setInterval(tick, 15000);
+}
+
+// Nav: border on scroll + active section link
 const nav = document.querySelector(".nav");
 const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
 onScroll();
@@ -53,15 +80,6 @@ if (word && !reduceMotion) {
   }, 2600);
 }
 
-// Cursor spotlight on cards
-document.querySelectorAll(".glow-card").forEach((card) => {
-  card.addEventListener("pointermove", (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    card.style.setProperty("--my", `${e.clientY - r.top}px`);
-  });
-});
-
 // Copy buttons
 document.querySelectorAll(".copy").forEach((btn) => {
   btn.addEventListener("click", async () => {
@@ -80,17 +98,17 @@ function countUp(el) {
   const dec = parseInt(el.dataset.dec || "0", 10);
   const dur = 1400;
   const start = performance.now();
-  const tick = (now) => {
+  const step = (now) => {
     const p = Math.min((now - start) / dur, 1);
     const eased = 1 - Math.pow(1 - p, 3);
     el.textContent = (to * eased).toFixed(dec);
-    if (p < 1) requestAnimationFrame(tick);
+    if (p < 1) requestAnimationFrame(step);
   };
-  requestAnimationFrame(tick);
+  requestAnimationFrame(step);
 }
 
 // Reveal on scroll (+ trigger count-ups)
-const targets = document.querySelectorAll(".job, .card, .skill-group, .edu, .contact-card, .stat, .section-head");
+const targets = document.querySelectorAll(".sec-head, .job, .project, .stack-row, .stat, .contact-body");
 if ("IntersectionObserver" in window && !reduceMotion) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -102,8 +120,7 @@ if ("IntersectionObserver" in window && !reduceMotion) {
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
   targets.forEach((el, idx) => {
     el.classList.add("reveal");
-    // small stagger for items in the same row
-    el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+    el.style.transitionDelay = `${(idx % 3) * 60}ms`;
     io.observe(el);
   });
 }
