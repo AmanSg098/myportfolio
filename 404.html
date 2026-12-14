@@ -14,31 +14,28 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f3dff'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='42' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121316'/%3E%3Crect x='12' y='16' width='40' height='8' rx='3' fill='%23f2f3f5'/%3E%3Crect x='12' y='28' width='16' height='8' rx='3' fill='%2314b8a6'/%3E%3Crect x='24' y='40' width='28' height='8' rx='3' fill='%237c5cff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    .nf { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 48px; padding-bottom: 48px; }
-    .nf .sec-num { display: block; padding-bottom: 14px; border-bottom: 1.5px solid var(--line); }
-    .nf .big { margin: 36px 0 0; font-weight: 800; font-stretch: 72%; font-size: clamp(140px, 30vw, 320px); line-height: .82; letter-spacing: -0.02em; }
-    .nf .big em { background: var(--accent); color: var(--on-accent); padding: 0 .04em; }
-    .nf h1 { font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(32px, 4.4vw, 56px); line-height: .95; margin-top: 32px; }
-    .nf p:not(.big) { color: var(--muted); margin: 14px 0 32px; max-width: 460px; font-size: 17px; }
-    .nf .btn { align-self: flex-start; }
+    .nf { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 48px; padding-bottom: 48px; }
+    .nf .sec-path .code { color: var(--c-pink); background: color-mix(in srgb, var(--c-pink) 14%, transparent); }
+    .nf .big { margin-top: 28px; font-size: clamp(110px, 22vw, 220px); font-weight: 600; letter-spacing: -0.06em; line-height: .85; }
+    .nf h1 { margin-top: 24px; font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; letter-spacing: -0.03em; }
+    .nf p:not(.big):not(.sec-path) { color: var(--muted); margin: 12px 0 28px; max-width: 460px; font-size: 17px; }
   </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
   <main class="nf wrap">
-    <span class="sec-num"><b>ERR</b> Not found</span>
-    <p class="big" aria-hidden="true">4<em>0</em>4</p>
+    <p class="sec-path"><span class="verb">GET</span>/this-page<span class="code">404</span></p>
+    <p class="big" aria-hidden="true">404</p>
     <h1>This page didn't return 200 OK.</h1>
     <p>The page you're looking for doesn't exist or has moved.</p>
-    <a class="btn btn-primary" href="/">Back to home <span aria-hidden="true">→</span></a>
+    <a class="btn btn-dark" href="/">Back to home <span aria-hidden="true">→</span></a>
   </main>
 </body>
 </html>
