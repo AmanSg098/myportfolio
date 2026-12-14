@@ -9,7 +9,7 @@ const themeBtn = document.querySelector(".theme-btn");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const applyTheme = (t) => {
   root.setAttribute("data-theme", t);
-  if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#11100e" : "#f3f0e8");
+  if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#0a0b0d" : "#f4f5f7");
   if (themeBtn) themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
 };
 applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
@@ -114,6 +114,8 @@ if ("IntersectionObserver" in window && !reduceMotion) {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       e.target.classList.add("in");
+      // drop the stagger once revealed so hover effects respond instantly
+      setTimeout(() => { e.target.style.transitionDelay = ""; }, 900);
       e.target.querySelectorAll("[data-count]").forEach(countUp);
       io.unobserve(e.target);
     });

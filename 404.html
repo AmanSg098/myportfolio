@@ -14,17 +14,17 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151412'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23ff6a3d'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f3dff'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='42' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <style>
     .nf { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 48px; padding-bottom: 48px; }
-    .nf .sec-num { display: block; padding-bottom: 14px; border-bottom: 1px solid var(--rule-2); }
-    .nf .big { display: block; color: var(--ink); margin: 40px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(120px, 24vw, 260px); line-height: .85; letter-spacing: -0.03em; }
-    .nf .big em { color: var(--accent); }
-    .nf h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 48px); margin-top: 28px; }
+    .nf .sec-num { display: block; padding-bottom: 14px; border-bottom: 1.5px solid var(--line); }
+    .nf .big { margin: 36px 0 0; font-weight: 800; font-stretch: 72%; font-size: clamp(140px, 30vw, 320px); line-height: .82; letter-spacing: -0.02em; }
+    .nf .big em { background: var(--accent); color: var(--on-accent); padding: 0 .04em; }
+    .nf h1 { font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(32px, 4.4vw, 56px); line-height: .95; margin-top: 32px; }
     .nf p:not(.big) { color: var(--muted); margin: 14px 0 32px; max-width: 460px; font-size: 17px; }
     .nf .btn { align-self: flex-start; }
   </style>
@@ -32,6 +32,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
   <main class="nf wrap">
     <span class="sec-num"><b>ERR</b> Not found</span>
     <p class="big" aria-hidden="true">4<em>0</em>4</p>
